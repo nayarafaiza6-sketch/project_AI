@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # HairAI — Sistem Rekomendasi Gaya Rambut Berbasis Analisis Bentuk Wajah & AI Assistant
 
 HairAI adalah aplikasi web konsultasi gaya rambut cerdas yang menggabungkan **Computer Vision (YOLO11n-cls & Face Detection)**, **Large Language Model lokal (Ollama `qwen3.5:4b`)**, dan **katalog gaya rambut 3 sudut pandang** untuk membantu pengguna menemukan potongan rambut yang sesuai dengan bentuk wajah mereka.
@@ -258,3 +259,6 @@ Daftar dokumen yang tersedia di root project (file dokumentasi internal selain `
 =======
 # project_AI
 >>>>>>> c418878 (Initial commit)
+=======
+# project AI
+>>>>>>> a420099 (Fix project name formatting in README)
