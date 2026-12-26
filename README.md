@@ -254,7 +254,7 @@ Daftar dokumen yang tersedia di root project (file dokumentasi internal selain `
 
 ## 12. License and Credits
 
-- **Lisensi:** Belum ditentukan (*License not yet specified*).
+- **Lisensi:** MIT.
 - **Pengembang:** Tim Pengembang Project HairAI (2026).
 =======
 # project_AI
