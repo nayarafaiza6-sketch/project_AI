@@ -1,0 +1,15 @@
+# HairAI Backend Dependencies (Django + DRF)
+Django>=5.1.0,<5.2.0
+djangorestframework>=3.15.2
+django-cors-headers>=4.4.0
+psycopg[binary]>=3.2.0
+python-dotenv>=1.0.1
+pillow>=10.4.0
+requests>=2.32.3
+ultralytics>=8.3.0
+opencv-python>=4.10.0
+torch>=2.4.0
+torchvision>=0.19.0
+django-allauth[socialaccount]>=65.0.0
+dj-rest-auth[with_social]>=7.0.0
+djangorestframework-simplejwt>=5.5.0

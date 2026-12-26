@@ -1,0 +1,53 @@
+```gitignore
+# ==========================================
+# ENVIRONMENT & SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# ==========================================
+# PYTHON & DJANGO
+# ==========================================
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+*.log
+logs/
+
+# ==========================================
+# NODE.JS & FRONTEND
+# ==========================================
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ==========================================
+# DATASET
+# ==========================================
+dataset/
+
+# ==========================================
+# PRIVATE MEDIA
+# ==========================================
+media_private/
+!media_private/.gitkeep
+
+backend/media_private/
+!backend/media_private/.gitkeep
+
+# ==========================================
+# IDE & SYSTEM
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+HAIRAI_STITCH_PROMPTS.md
+```

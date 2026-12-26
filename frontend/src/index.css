@@ -1,0 +1,360 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --color-navbar: 255 255 255;           /* #FFFFFF - Navbar putih bersih */
+  --color-surface: 255 255 255;          /* #FFFFFF - Background utama dominan putih */
+  --color-surface-raised: 247 247 247;   /* #F7F7F7 - Card / Sidebar */
+  --color-surface-mint: 240 240 240;     /* #F0F0F0 - Pill / Badge netral */
+  --color-surface-container: 242 242 242;/* #F2F2F2 */
+  --color-surface-container-low: 250 250 250;
+  --color-primary: 17 17 17;             /* #111111 - Tombol & aksen hitam */
+  --color-primary-container: 48 48 48;   /* #303030 - Hover tombol */
+  --color-on-primary: 255 255 255;       /* #FFFFFF - Teks tombol putih */
+  --color-text-primary: 17 17 17;        /* #111111 - Heading hitam */
+  --color-text-secondary: 95 95 95;      /* #5F5F5F - Deskripsi abu gelap */
+  --color-text-muted: 138 138 138;       /* #8A8A8A */
+  --color-border: 229 229 229;           /* #E5E5E5 */
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-navbar: 0 0 0;                 /* #000000 - Navbar hitam pekat */
+  --color-surface: 5 5 5;                /* #050505 - Background utama dominan hitam */
+  --color-surface-raised: 16 16 16;      /* #101010 - Card / Sidebar hitam */
+  --color-surface-mint: 28 28 28;        /* #1C1C1C - Pill / Badge gelap */
+  --color-surface-container: 20 20 20;   /* #141414 */
+  --color-surface-container-low: 12 12 12;
+  --color-primary: 255 255 255;          /* #FFFFFF - Tombol & aksen putih */
+  --color-primary-container: 220 220 220;/* #DCDCDC - Hover tombol */
+  --color-on-primary: 10 10 10;          /* #0A0A0A - Teks tombol hitam */
+  --color-text-primary: 245 245 245;     /* #F5F5F5 - Heading putih */
+  --color-text-secondary: 163 163 163;   /* #A3A3A3 - Deskripsi abu terang */
+  --color-text-muted: 115 115 115;       /* #737373 */
+  --color-border: 36 36 36;              /* #242424 */
+}
+
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: rgb(var(--color-surface));
+    color: rgb(var(--color-text-primary));
+  }
+  body {
+    overscroll-behavior: none;
+  }
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+/* Water-ripple Theme Transition (View Transitions API + expanding wave ring) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@keyframes waterRippleExpand {
+  0% {
+    width: 0px;
+    height: 0px;
+    opacity: 0.75;
+    border-width: 4px;
+  }
+  100% {
+    width: var(--ripple-size, 220vmax);
+    height: var(--ripple-size, 220vmax);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+.theme-water-ring {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  border-style: solid;
+  border-color: rgb(var(--color-primary) / 0.45);
+  pointer-events: none;
+  z-index: 10000;
+  animation: waterRippleExpand 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hide default scrollbars while keeping scroll functionality */
+::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Lenis Smooth Scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Modern <dialog> modal styling & animations */
+@layer components {
+  dialog.modern-dialog {
+    margin: auto;
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+
+    /* Modern transitions with allow-discrete */
+    transition:
+      opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      overlay 0.25s allow-discrete,
+      display 0.25s allow-discrete;
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+
+  dialog.modern-dialog[open] {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  @starting-style {
+    dialog.modern-dialog[open] {
+      opacity: 0;
+      transform: scale(0.95) translateY(8px);
+    }
+  }
+
+  dialog.modern-dialog::backdrop {
+    background-color: rgb(0 0 0 / 0);
+    backdrop-filter: blur(0px);
+    transition:
+      background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      backdrop-filter 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      overlay 0.25s allow-discrete,
+      display 0.25s allow-discrete;
+  }
+
+  dialog.modern-dialog[open]::backdrop {
+    background-color: rgb(0 0 0 / 0.45);
+    backdrop-filter: blur(4px);
+  }
+
+  @starting-style {
+    dialog.modern-dialog[open]::backdrop {
+      background-color: rgb(0 0 0 / 0);
+      backdrop-filter: blur(0px);
+    }
+  }
+}
+
+/* Auth morphing blob & ambient animations (adapted from Login_Layar_Tancap) */
+@keyframes hairai-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hairai-floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(4deg);
+  }
+}
+
+@keyframes hairai-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes hairai-twinkle {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes hairai-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.hairai-spin {
+  animation: hairai-spin 9s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hairai-spin-rev {
+  animation: hairai-spin 9s linear infinite reverse;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hairai-float-a {
+  animation: hairai-floaty 4.5s ease-in-out infinite;
+}
+
+.hairai-float-b {
+  animation: hairai-floaty 5.4s ease-in-out -2s infinite;
+}
+
+.hairai-float-c {
+  animation: hairai-floaty 6.2s ease-in-out -3.5s infinite;
+}
+
+.hairai-bob {
+  animation: hairai-bob 3.6s ease-in-out infinite;
+}
+
+.hairai-twinkle {
+  animation: hairai-twinkle 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hairai-shake {
+  animation: hairai-shake 0.35s ease;
+}
+
+/* Auth Card morphing layout transitions */
+.auth-blob-card .auth-panel-left-form {
+  opacity: 0;
+  transform: translateX(-28px);
+  pointer-events: none;
+  transition: opacity 0.4s ease 0s, transform 0.5s cubic-bezier(0.6, 0, 0.3, 1) 0s;
+}
+
+.auth-blob-card.to-form .auth-panel-left-form {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  transition: opacity 0.5s ease 0.5s, transform 0.65s cubic-bezier(0.6, 0, 0.3, 1) 0.45s;
+}
+
+.auth-blob-card .auth-panel-right-form {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  transition: opacity 0.5s ease 0.5s, transform 0.65s cubic-bezier(0.6, 0, 0.3, 1) 0.45s;
+}
+
+.auth-blob-card.to-form .auth-panel-right-form {
+  opacity: 0;
+  transform: translateX(36px);
+  pointer-events: none;
+  transition: opacity 0.4s ease 0s, transform 0.55s cubic-bezier(0.6, 0, 0.3, 1) 0s;
+}
+
+.auth-blob-card .auth-welcome-panel {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  transition: opacity 0.45s ease 0.5s, transform 0.65s cubic-bezier(0.6, 0, 0.3, 1) 0.45s;
+}
+
+.auth-blob-card.to-form .auth-welcome-panel {
+  opacity: 0;
+  transform: translateX(-36px);
+  pointer-events: none;
+  transition: opacity 0.4s ease 0s, transform 0.55s cubic-bezier(0.6, 0, 0.3, 1) 0s;
+}
+
+.auth-blob-card .auth-hello-panel {
+  opacity: 0;
+  transform: translateX(32px);
+  pointer-events: none;
+  transition: opacity 0.35s ease 0s, transform 0.5s ease 0s;
+}
+
+.auth-blob-card.to-form .auth-hello-panel {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  transition: opacity 0.5s ease 0.55s, transform 0.65s cubic-bezier(0.6, 0, 0.3, 1) 0.5s;
+}
+
+@media (max-width: 768px) {
+  .auth-blob-card .auth-panel-left-form {
+    transform: translateY(-22px);
+  }
+  .auth-blob-card.to-form .auth-panel-left-form {
+    transform: translateY(0);
+  }
+  .auth-blob-card .auth-panel-right-form {
+    transform: translateY(0);
+  }
+  .auth-blob-card.to-form .auth-panel-right-form {
+    transform: translateY(24px);
+  }
+  .auth-blob-card .auth-welcome-panel {
+    transform: translateY(0);
+  }
+  .auth-blob-card.to-form .auth-welcome-panel {
+    transform: translateY(-28px);
+  }
+  .auth-blob-card .auth-hello-panel {
+    transform: translateY(24px);
+  }
+  .auth-blob-card.to-form .auth-hello-panel {
+    transform: translateY(0);
+  }
+}

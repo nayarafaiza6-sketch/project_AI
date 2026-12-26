@@ -1,0 +1,90 @@
+{
+  "dataset_location": "C:\\Users\\LENOVO LOQ\\Desktop\\PROJECT HAIR AI\\dataset\\Face_ShapeV1",
+  "total_images": 9146,
+  "total_scanned": 9146,
+  "classes": [
+    "Heart",
+    "Oblong",
+    "Oval",
+    "Round",
+    "Square"
+  ],
+  "missing_expected_class": "Diamond",
+  "split_totals": {
+    "train": 6402,
+    "valid": 1829,
+    "test": 915
+  },
+  "split_ratios": {
+    "train": 70.0,
+    "valid": 20.0,
+    "test": 10.0
+  },
+  "class_distribution": {
+    "Heart": {
+      "train": 1266,
+      "valid": 351,
+      "test": 184,
+      "total": 1801
+    },
+    "Oblong": {
+      "train": 1303,
+      "valid": 379,
+      "test": 155,
+      "total": 1837
+    },
+    "Oval": {
+      "train": 1248,
+      "valid": 373,
+      "test": 211,
+      "total": 1832
+    },
+    "Round": {
+      "train": 1317,
+      "valid": 348,
+      "test": 184,
+      "total": 1849
+    },
+    "Square": {
+      "train": 1268,
+      "valid": 378,
+      "test": 181,
+      "total": 1827
+    }
+  },
+  "corrupt_images_count": 0,
+  "corrupt_images": [],
+  "unreadable_files_count": 0,
+  "total_duplicate_groups": 0,
+  "cross_split_leakage_groups": 0,
+  "cross_split_leakage_details": [],
+  "cross_class_conflict_groups": 0,
+  "cross_class_conflict_details": [],
+  "internal_duplicates_count": {
+    "train": 0,
+    "valid": 0,
+    "test": 0
+  },
+  "formats": {
+    "train": {
+      "JPEG": 6402
+    },
+    "valid": {
+      "JPEG": 1829
+    },
+    "test": {
+      "JPEG": 915
+    }
+  },
+  "color_modes": {
+    "train": {
+      "RGB": 6402
+    },
+    "valid": {
+      "RGB": 1829
+    },
+    "test": {
+      "RGB": 915
+    }
+  }
+}

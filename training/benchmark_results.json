@@ -1,0 +1,21 @@
+{
+  "batch_size": 16,
+  "epoch_duration_seconds": 142.37,
+  "epoch_duration_minutes": 2.37,
+  "process_ram_start_mb": 312.1,
+  "process_ram_end_mb": 629.0,
+  "system_ram_percent": 93.1,
+  "adapted_classes": {
+    "0": "Heart",
+    "1": "Oblong",
+    "2": "Oval",
+    "3": "Round",
+    "4": "Square"
+  },
+  "num_classes": 5,
+  "top1_acc": 0.4084199070930481,
+  "top5_acc": 1.0,
+  "fitness": 0.704209953546524,
+  "est_50_epochs_hours": 1.98,
+  "est_25_epochs_hours": 0.99
+}

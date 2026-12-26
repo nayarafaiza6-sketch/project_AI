@@ -1,0 +1,10 @@
+{
+  "include": ["backend"],
+  "exclude": ["**/.venv", "**/migrations", "**/node_modules"],
+  "ignore": ["backend/apps/*/tests.py"],
+  "extraPaths": ["backend", "backend/apps"],
+  "venvPath": "backend",
+  "venv": ".venv",
+  "reportIncompatibleVariableOverride": "none",
+  "reportIncompatibleMethodOverride": "none"
+}

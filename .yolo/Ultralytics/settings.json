@@ -1,0 +1,19 @@
+{
+  "settings_version": "0.0.8",
+  "datasets_dir": "C:\\Users\\LENOVO LOQ\\Desktop\\PROJECT HAIR AI\\datasets",
+  "weights_dir": "weights",
+  "runs_dir": "runs",
+  "uuid": "8bd2f9ef279f8f33f9a4b2e026f9e973214225b6807d21c17f0d6d741379294c",
+  "sync": true,
+  "api_key": "",
+  "openai_api_key": "",
+  "clearml": true,
+  "comet": true,
+  "dvc": true,
+  "mlflow": true,
+  "raytune": true,
+  "tensorboard": false,
+  "wandb": false,
+  "vscode_msg": true,
+  "openvino_msg": true
+}
